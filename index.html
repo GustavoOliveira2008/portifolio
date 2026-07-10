@@ -338,6 +338,124 @@
     }
     .carousel-dot.active { background: var(--accent); transform: scale(1.25); }
 
+    /* ── depoimentos ── */
+    .testimonials {
+      width: 100%;
+      max-width: 1120px;
+      padding: 1.5rem 1.5rem 4rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .testimonials h2 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: .5rem;
+    }
+    .testimonials > p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .stat-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 2.5rem;
+      min-width: 200px;
+      transition: border-color .3s;
+    }
+    .stat-item:hover { border-color: var(--accent); }
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg,var(--accent),#a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label {
+      color: var(--text-muted);
+      font-size: .9rem;
+      margin-top: .25rem;
+    }
+    .testimonials-track-wrapper {
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    }
+    .testimonials-track {
+      display: flex;
+      gap: 1.5rem;
+      width: max-content;
+    }
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.5rem;
+      text-align: left;
+      width: 300px;
+      flex-shrink: 0;
+      transition: border-color .3s;
+    }
+    .testimonial-card:hover { border-color: var(--accent); }
+    .testimonial-card .stars {
+      color: #facc15;
+      font-size: .95rem;
+      margin-bottom: .5rem;
+    }
+    .testimonial-card blockquote {
+      font-size: .85rem;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: .75rem;
+      font-style: italic;
+    }
+    .testimonial-card .author {
+      font-weight: 600;
+      font-size: .85rem;
+    }
+    .testimonial-card .author small {
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* ── whatsapp flutuante ── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37,211,102,.55);
+    }
+    .whatsapp-float svg {
+      width: 28px;
+      height: 28px;
+      fill: #fff;
+    }
+
     /* ── responsive ── */
     @media (max-width: 640px) {
       .hero { padding: 2rem 1rem 1.5rem; }
@@ -444,6 +562,31 @@
     </div>
   </section>
 
+  <!-- Depoimentos -->
+  <section class="testimonials">
+    <h2>O que meus clientes dizem</h2>
+    <p>Resultados reais de quem confiou no meu trabalho</p>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-number">+500</div>
+        <div class="stat-label">Sites vendidos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">1h</div>
+        <div class="stat-label">Para desenvolver seu site</div>
+      </div>
+    </div>
+
+    <div class="testimonials-track-wrapper">
+      <div class="testimonials-track" id="testimonialsTrack"></div>
+    </div>
+  </section>
+
+  <a class="whatsapp-float" href="https://wa.me/5511999999999" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
   <footer class="footer">
     <p>&copy; 2026 Forja de Códigos — By Gustavo Oliveira &middot; <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">Fale comigo no WhatsApp</a></p>
   </footer>
@@ -524,6 +667,49 @@
       requestAnimationFrame(animate);
     }
     animate();
+
+    // ── depoimentos infinito ──
+    const depoimentos = [
+      { nome: 'Ricardo Almeida', empresa: 'Barbearia Old School', texto: 'Site ficou pronto no mesmo dia! Já agendei 10 clientes pelo sistema em menos de uma semana.' },
+      { nome: 'Ana Beatriz Torres', empresa: 'Torres Odontologia', texto: 'Profissional pontual e entregou exatamente o que eu precisava. Meu site ficou muito profissional.' },
+      { nome: 'Lucas Mendes Rocha', empresa: 'Rocha & Mendes Advocacia', texto: 'Compra 100% segura, entregou antes do prazo. Meu escritório ganhou muita visibilidade.' },
+      { nome: 'Juliana Costa Faria', empresa: 'Studio Ju Faria', texto: 'O sistema de agendamento transformou meu salão. Agora minhas clientes marcam direto pelo site.' },
+      { nome: 'Marcos Vinícius Neves', empresa: 'Neves Auto Peças', texto: 'Site rápido, leve e aparecendo no Google. Já tive retorno do investimento em poucos dias.' },
+      { nome: 'Camila Santoro', empresa: 'Psicóloga Camila', texto: 'Consegui um site lindo e funcional sem sair de casa. Atendeu todas as minhas expectativas.' },
+      { nome: 'Thiago Barbosa Lima', empresa: 'Lima Tech Solutions', texto: 'Desenvolveu meu sistema de agendamento em horas. Funcionalidade incrível e suporte nota 10.' },
+      { nome: 'Priscila Andrade', empresa: 'Priscila Makeup', texto: 'Meu portfólio online ficou dos deuses. As clientes amam agendar pelo site agora.' },
+      { nome: 'Eduardo Siqueira', empresa: 'Siqueira Contabilidade', texto: 'Presença digital profissional do jeito que eu precisava. Muito obrigado pelo excelente trabalho!' },
+      { nome: 'Larissa Drummond', empresa: 'Drummond Nutrição', texto: 'Rápido, eficiente e com um preço justo. Meu site ficou pronto em 1h depois que passei as informações.' },
+      { nome: 'Felipe Oliveira Castro', empresa: 'Castro Fit Academia', texto: 'A melhor decisão foi contratar esse serviço. Meu site aparece nas buscas e já trouxe alunos novos.' },
+      { nome: 'Renata Xavier', empresa: 'Xavier Clínica', texto: 'Sistema de agendamento online facilitou demais a gestão. Agora tenho mais tempo para atender.' },
+      { nome: 'Gustavo Henrique Sousa', empresa: 'Sousa Arquitetura', texto: 'Site institucional com portfólio integrado. Ficou exatamente como imaginei. Super indico!' },
+      { nome: 'Tatiane Oliveira Melo', empresa: 'Melo Estética', texto: 'Atendimento humanizado e resultado profissional. Meu site ficou pronto em tempo recorde. Nota mil!' },
+    ];
+
+    const track = document.getElementById('testimonialsTrack');
+    depoimentos.forEach(d => {
+      const card = document.createElement('div');
+      card.className = 'testimonial-card';
+      card.innerHTML = '<div class="stars">★★★★★</div><blockquote>"' + d.texto + '"</blockquote><div class="author">' + d.nome + ' <small>— ' + d.empresa + '</small></div>';
+      track.appendChild(card);
+    });
+    depoimentos.forEach(d => {
+      const card = document.createElement('div');
+      card.className = 'testimonial-card';
+      card.innerHTML = '<div class="stars">★★★★★</div><blockquote>"' + d.texto + '"</blockquote><div class="author">' + d.nome + ' <small>— ' + d.empresa + '</small></div>';
+      track.appendChild(card);
+    });
+
+    let pos = 0;
+    const speed = .5;
+    function scrollTestimonials() {
+      pos -= speed;
+      const cardWidth = 300 + 24;
+      if (pos <= -cardWidth * depoimentos.length) pos = 0;
+      track.style.transform = 'translateX(' + pos + 'px)';
+      requestAnimationFrame(scrollTestimonials);
+    }
+    scrollTestimonials();
 
     // ── carrosséis ──
     document.querySelectorAll('[data-carousel]').forEach(carousel => {
