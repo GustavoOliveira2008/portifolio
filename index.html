@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forja de Códigos — By Gustavo Oliveira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0b0d12;
+      --surface: #12151c;
+      --border: #1e2230;
+      --text: #e4e7ef;
+      --text-muted: #858b9e;
+      --accent: #6366f1;
+      --accent-glow: rgba(99,102,241,.25);
+      --green: #22c55e;
+      --radius: 1.25rem;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    /* ── scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9px; }
+
+    /* ── header / hero ── */
+    .hero {
+      width: 100%;
+      max-width: 1120px;
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--accent-glow);
+      border: 1px solid rgba(99,102,241,.3);
+      color: var(--accent);
+      font-size: .8rem;
+      font-weight: 600;
+      padding: .35rem 1rem;
+      border-radius: 100px;
+      letter-spacing: .02em;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+    .hero h1 span { background: linear-gradient(135deg,var(--accent),#a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p {
+      max-width: 540px;
+      margin: 1rem auto 0;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* ── serviços ── */
+    .services {
+      width: 100%;
+      max-width: 1120px;
+      padding: 1.5rem 1.5rem 4rem;
+    }
+    .services-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%,340px),1fr));
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s, box-shadow .3s, border-color .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 60px -12px rgba(99,102,241,.18);
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(600px circle at var(--mouse-x,50%) var(--mouse-y,0%), var(--accent-glow), transparent 60%);
+      opacity: 0;
+      transition: opacity .4s;
+      pointer-events: none;
+    }
+    .card:hover::before { opacity: 1; }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(99,102,241,.18), rgba(167,139,250,.1));
+      border: 1px solid rgba(99,102,241,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      flex-shrink: 0;
+    }
+    .card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: .35rem;
+    }
+    .card .desc {
+      color: var(--text-muted);
+      font-size: .95rem;
+      flex: 1;
+      margin-bottom: 1.5rem;
+    }
+    .card .price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      margin-bottom: .15rem;
+    }
+    .card .price small {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .card .installments {
+      color: var(--text-muted);
+      font-size: .85rem;
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .85rem 1.75rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: .95rem;
+      text-decoration: none;
+      transition: background .25s, transform .2s;
+      cursor: pointer;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      width: 100%;
+    }
+    .btn:hover { background: #4f46e5; transform: scale(1.02); }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: var(--border); }
+
+    /* ── destaque ── */
+    .card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 20px 60px -12px rgba(99,102,241,.25);
+    }
+    .card.featured .badge-top {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--accent);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: .25rem .85rem;
+      border-radius: 100px;
+      letter-spacing: .03em;
+    }
+
+    /* ── footer / contato ── */
+    .footer {
+      width: 100%;
+      max-width: 1120px;
+      padding: 2rem 1.5rem 3rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .footer p { color: var(--text-muted); font-size: .9rem; }
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer a:hover { text-decoration: underline; }
+
+    /* ── particles bg ── */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 640px) {
+      .hero { padding: 2rem 1rem 1.5rem; }
+      .services { padding: 1rem 1rem 3rem; }
+      .card { padding: 1.75rem 1.25rem; }
+      .card .price { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <section class="hero">
+    <div class="hero-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Sua presença digital começa aqui
+    </div>
+    <h1><span>Forja de Códigos</span> <br>By Gustavo Oliveira</h1>
+    <p>Sites profissionais que transformam ideias em resultados. Simples, rápidos e feitos sob medida para o seu negócio.</p>
+  </section>
+
+  <section class="services">
+    <div class="services-grid">
+
+      <!-- card 1 -->
+      <div class="card">
+        <div class="card-icon">&#x1F310;</div>
+        <h3>Site Institucional</h3>
+        <p class="desc">Página moderna e responsiva para apresentar sua empresa, serviços e contato. Ideal para quem quer começar com presença digital profissional.</p>
+        <div class="price">R$ 197 <small>à vista</small></div>
+        <p class="installments">ou 2x de R$ 98,50</p>
+        <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20Site%20Institucional%20(R%24%20197)" class="btn" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Quero este plano
+        </a>
+      </div>
+
+      <!-- card 2 (destaque) -->
+      <div class="card featured">
+        <span class="badge-top">MAIS VENDIDO</span>
+        <div class="card-icon">&#x2699;&#xFE0F;</div>
+        <h3>Site Mediano + Agendamento</h3>
+        <p class="desc">Site completo com sistema de agendamento online e integração direta via WhatsApp. Perfeito para clínicas, salões, consultórios e serviços.</p>
+        <div class="price">R$ 569,90 <small>à vista</small></div>
+        <p class="installments">ou 6x de R$ 94,98</p>
+        <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20Site%20Mediano%20com%20Agendamento%20(R%24%20569,90)" class="btn" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></path></svg>
+          Quero este plano
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 Forja de Códigos — By Gustavo Oliveira &middot; <a href="https://wa.me/5511999999999" target="_blank" rel="noopener">Fale comigo no WhatsApp</a></p>
+  </footer>
+
+  <script>
+    // ── particles ──
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+
+    function resize() {
+      w = canvas.width = innerWidth;
+      h = canvas.height = innerHeight;
+    }
+    resize();
+    addEventListener('resize', resize);
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+        this.size = Math.random() * 1.6 + .6;
+        this.speedX = (Math.random() - .5) * .35;
+        this.speedY = (Math.random() - .5) * .35;
+        this.opacity = Math.random() * .5 + .1;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > w || this.y < 0 || this.y > h) this.reset();
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(99,102,241,${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 90; i++) particles.push(new Particle());
+
+    let mouse = { x: -9999, y: -9999 };
+    addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+
+    function connect(a, b) {
+      const dx = a.x - b.x, dy = a.y - b.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 140) return;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = `rgba(99,102,241,${.12 * (1 - dist / 140)})`;
+      ctx.lineWidth = .6;
+      ctx.stroke();
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of particles) { p.update(); p.draw(); }
+      for (let i = 0; i < particles.length; i++)
+        for (let j = i + 1; j < particles.length; j++)
+          connect(particles[i], particles[j]);
+      // mouse connection
+      for (const p of particles) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 160) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(99,102,241,${.08 * (1 - dist / 160)})`;
+          ctx.lineWidth = .6;
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
